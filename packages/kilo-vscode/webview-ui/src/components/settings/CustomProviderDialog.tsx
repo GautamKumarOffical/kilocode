@@ -554,6 +554,10 @@ const CustomProviderDialog = (props: CustomProviderDialogProps) => {
                   onChangeVariantReasoningEffort={(vi, val) =>
                     setForm("models", i(), "variants", vi, "reasoningEffort", val)
                   }
+<<<<<<< ours
+=======
+                  onChangeVariantOutputEffort={(vi, val) => setForm("models", i(), "variants", vi, "outputEffort", val)}
+>>>>>>> theirs
                   onChangeVariantChatTemplateArgs={(vi, val) =>
                     setForm("models", i(), "variants", vi, "chatTemplateArgs", val)
                   }
