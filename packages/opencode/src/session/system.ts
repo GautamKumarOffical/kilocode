@@ -80,7 +80,13 @@ export function provider(model: Provider.Model) {
 }
 
 export interface Interface {
-  readonly environment: (model: Provider.Model, editorContext?: EditorContext) => Effect.Effect<string[]> // kilocode_change
+  // kilocode_change start
+  readonly environment: (
+    model: Provider.Model,
+    editorContext?: EditorContext,
+    options?: { sessionID?: string; record?: boolean; memory?: boolean },
+  ) => Effect.Effect<string[]>
+  // kilocode_change end
   readonly skills: (agent: Agent.Info) => Effect.Effect<string | undefined>
 }
 
@@ -96,9 +102,10 @@ export const layer = Layer.effect(
       environment: Effect.fn("SystemPrompt.environment")(function* (
         model: Provider.Model,
         editorContext?: EditorContext,
+        options?: { sessionID?: string; record?: boolean; memory?: boolean },
       ) {
         const ctx = yield* InstanceState.context
-        return KilocodeSystemPrompt.environment({ ctx, model, editor: editorContext })
+        return yield* KilocodeSystemPrompt.environment({ ctx, model, editor: editorContext, ...options })
       }),
       // kilocode_change end
 
